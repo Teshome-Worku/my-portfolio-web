@@ -4,62 +4,8 @@ import avatarImage from "@/assets/avatar.jpg";
 import smartMenuCover from "@/assets/smart-digital-menu-cover.jpg";
 import votelyCover from "@/assets/votely-cover.jpg";
 import ProcessJourney from "@/components/ProcessJourney";
-import AnimatedSection, { AnimatedStaggerContainer, AnimatedStaggerItem } from "@/components/AnimatedSection";
-
-const GlobeLayoutIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="M3 9h18" />
-    <path d="M9 21V9" />
-  </svg>
-);
-
-const LayersStackIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-    <polyline points="2 17 12 22 22 17" />
-    <polyline points="2 12 12 17 22 12" />
-  </svg>
-);
-
-const CpuWorkflowIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect width="16" height="16" x="4" y="4" rx="2" />
-    <rect width="6" height="6" x="9" y="9" rx="1" />
-    <path d="M15 2v2" />
-    <path d="M15 20v2" />
-    <path d="M2 15h2" />
-    <path d="M2 9h2" />
-    <path d="M20 15h2" />
-    <path d="M20 9h2" />
-    <path d="M9 2v2" />
-    <path d="M9 20v2" />
-  </svg>
-);
-
-const services = [
-  {
-    number: "01",
-    title: "Business websites",
-    detail: "Clear, responsive websites made to present a business with confidence and turn visitors into clients.",
-    icon: <GlobeLayoutIcon />,
-    features: ["Responsive Design", "Fast & SEO-Ready", "Brand Showcase"],
-  },
-  {
-    number: "02",
-    title: "Full-stack applications",
-    detail: "Practical web products with thoughtful interfaces, secure authentication, and reliable database workflows.",
-    icon: <LayersStackIcon />,
-    features: ["REST APIs & Auth", "Database Workflows", "State Architecture"],
-  },
-  {
-    number: "03",
-    title: "Custom digital solutions",
-    detail: "Focused builds shaped around the way your users and team actually work, including alerts and automated flows.",
-    icon: <CpuWorkflowIcon />,
-    features: ["Telegram Alerts", "Workflow Automation", "Tailored Integrations"],
-  },
-];
+import CapabilityFlow from "@/components/CapabilityFlow";
+import AnimatedSection from "@/components/AnimatedSection";
 
 const GitHubSmallIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -160,34 +106,14 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* Services Section with Elevated Cards */}
-      <section className="home-section home-services">
+      {/* Capability Section: Bespoke Flow & Architectural Matrix */}
+      <section className="home-section home-services" id="capabilities">
         <div className="home-shell">
           <AnimatedSection variant="fadeInUp" className="section-heading">
             <p className="eyebrow">What I can help with</p>
             <h2>Useful digital work, <em>made with care.</em></h2>
           </AnimatedSection>
-          <AnimatedStaggerContainer className="services-grid">
-            {services.map((service) => (
-              <AnimatedStaggerItem as="article" variant="staggerCard" className="service-card" key={service.number}>
-                <div className="service-card__top">
-                  <div className="service-card__icon">
-                    {service.icon}
-                  </div>
-                  <span className="service-card__number">{service.number}</span>
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.detail}</p>
-                <div className="service-card__features">
-                  {service.features.map((feature) => (
-                    <span className="service-card__tag" key={feature}>
-                      {feature}
-                    </span>
-                  ))}
-                </div>
-              </AnimatedStaggerItem>
-            ))}
-          </AnimatedStaggerContainer>
+          <CapabilityFlow />
         </div>
       </section>
 

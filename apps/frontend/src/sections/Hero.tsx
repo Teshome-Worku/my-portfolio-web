@@ -4,8 +4,25 @@ import avatarImage from "@/assets/avatar.jpg";
 import smartMenuCover from "@/assets/smart-digital-menu-cover.jpg";
 import votelyCover from "@/assets/votely-cover.jpg";
 import ProcessJourney from "@/components/ProcessJourney";
-import CapabilityFlow from "@/components/CapabilityFlow";
-import AnimatedSection from "@/components/AnimatedSection";
+import AnimatedSection, { AnimatedStaggerContainer, AnimatedStaggerItem } from "@/components/AnimatedSection";
+
+const services = [
+  {
+    number: "01",
+    title: "Business Websites",
+    description: "Modern websites that help businesses build trust and attract customers.",
+  },
+  {
+    number: "02",
+    title: "Full-Stack Applications",
+    description: "Powerful web applications built around real business needs.",
+  },
+  {
+    number: "03",
+    title: "Custom Digital Solutions",
+    description: "Smart integrations and automation that simplify everyday work.",
+  },
+];
 
 const GitHubSmallIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -106,14 +123,22 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* Capability Section: Bespoke Flow & Architectural Matrix */}
+      {/* Services Section: Clean, Refined & Spacious */}
       <section className="home-section home-services" id="capabilities">
         <div className="home-shell">
           <AnimatedSection variant="fadeInUp" className="section-heading">
             <p className="eyebrow">What I can help with</p>
             <h2>Useful digital work, <em>made with care.</em></h2>
           </AnimatedSection>
-          <CapabilityFlow />
+          <AnimatedStaggerContainer className="services-grid">
+            {services.map((service) => (
+              <AnimatedStaggerItem as="article" variant="staggerCard" className="service-card" key={service.number}>
+                <span className="service-card__number">{service.number}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </AnimatedStaggerItem>
+            ))}
+          </AnimatedStaggerContainer>
         </div>
       </section>
 

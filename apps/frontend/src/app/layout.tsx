@@ -14,9 +14,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kenandev.vercel.app"),
-  title: "Kenan Worku | Full Stack Software Engineer & Web Developer",
-  description: "Hi, I'm Kenan Worku, a software engineer and web developer.",
+  metadataBase: new URL("https://www.kenandev.tech"),
+  title: "Kenan Worku | Full-Stack Developer",
+  description:
+    "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions using modern web technologies.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://www.kenandev.tech",
+    siteName: "Kenan Worku",
+    title: "Kenan Worku | Full-Stack Developer",
+    description:
+      "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions using modern web technologies.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kenan Worku | Full-Stack Developer",
+    description:
+      "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions using modern web technologies.",
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

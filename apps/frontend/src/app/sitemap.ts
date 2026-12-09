@@ -1,22 +1,54 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 
+const baseUrl = "https://www.kenandev.tech";
+
+const staticRoutes = [
+  { path: "/", priority: 1.0 },
+  { path: "/about", priority: 0.8 },
+  { path: "/projects", priority: 0.8 },
+  { path: "/skills", priority: 0.8 },
+  { path: "/contact", priority: 0.8 },
+] as const;
+
+function toAbsoluteUrl(path: string): string | undefined {
+  if (!path.startsWith("/") || path.startsWith("//")) return undefined;
+
+  const url = new URL(path, baseUrl);
+  if (url.origin !== baseUrl || url.pathname === "//") return undefined;
+
+  return url.toString();
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kenandev.vercel.app";
+  const lastModified = new Date();
+  const entries: MetadataRoute.Sitemap = [];
+  const seenUrls = new Set<string>();
 
-  const staticRoutes = ["", "/projects", "/skills", "/about", "/contact", "/blog"].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
-  }));
+  const addEntry = (
+    path: string,
+    metadata: Pick<MetadataRoute.Sitemap[number], "changeFrequency" | "priority">,
+  ) => {
+    const url = toAbsoluteUrl(path);
+    if (!url || seenUrls.has(url)) return;
 
-  const projectRoutes = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: project.slug === "smart-digital-menu" ? 0.95 : 0.7,
-  }));
+    seenUrls.add(url);
+    entries.push({ url, lastModified, ...metadata });
+  };
 
-  return [...staticRoutes, ...projectRoutes];
+  for (const route of staticRoutes) {
+    addEntry(route.path, { changeFrequency: "weekly", priority: route.priority });
+  }
+
+  for (const project of projects) {
+    // The project detail route renders these two case studies explicitly.
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug)) continue;
+
+    addEntry(`/projects/${project.slug}`, {
+      changeFrequency: "monthly",
+      priority: project.slug === "smart-digital-menu" ? 0.95 : 0.7,
+    });
+  }
+
+  return entries;
 }

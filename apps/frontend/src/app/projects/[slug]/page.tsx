@@ -17,11 +17,17 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   if (slug === "smart-digital-menu") {
     return {
-      title: "Smart Digital Menu — QR Restaurant Ordering Platform | Kenan.Dev",
-      description: "Explore Smart Digital Menu, a QR-based restaurant ordering platform with mobile menu browsing, order tracking, and a restaurant management dashboard.",
+      title: "Smart Digital Menu | Kenan Worku – Full-Stack Developer",
+      description:
+        "Explore Smart Digital Menu, a full-stack QR-based restaurant menu and ordering platform built by Kenan Worku using Next.js, PostgreSQL, Prisma, and Supabase.",
+      alternates: {
+        canonical: "https://www.kenandev.tech/projects/smart-digital-menu",
+      },
       openGraph: {
-        title: "Smart Digital Menu — QR Restaurant Ordering Platform",
-        description: "A mobile-first restaurant ordering platform that lets customers scan a table QR code, browse the menu, place orders, and track progress while restaurant staff manage orders and menu items from a dashboard.",
+        title: "Smart Digital Menu | Kenan Worku – Full-Stack Developer",
+        description:
+          "Explore Smart Digital Menu, a full-stack QR-based restaurant menu and ordering platform built by Kenan Worku using Next.js, PostgreSQL, Prisma, and Supabase.",
+        url: "https://www.kenandev.tech/projects/smart-digital-menu",
         type: "article",
         images: [
           {
@@ -34,8 +40,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       },
       twitter: {
         card: "summary_large_image",
-        title: "Smart Digital Menu — QR Restaurant Ordering Platform | Kenan.Dev",
-        description: "Explore Smart Digital Menu, a QR-based restaurant ordering platform with mobile menu browsing, order tracking, and a restaurant management dashboard.",
+        title: "Smart Digital Menu | Kenan Worku – Full-Stack Developer",
+        description:
+          "Explore Smart Digital Menu, a full-stack QR-based restaurant menu and ordering platform built by Kenan Worku using Next.js, PostgreSQL, Prisma, and Supabase.",
         images: ["/projects/smart-digital-menu/cover.jpg"],
       },
     };

@@ -116,7 +116,6 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
 
   if (project.slug === "smart-digital-menu") {
     const projectUrl = "https://www.kenandev.tech/projects/smart-digital-menu";
-    const sameAs = [project.live, project.github].filter((value): value is string => Boolean(value));
 
     const softwareApplicationData = {
       "@context": "https://schema.org",
@@ -128,7 +127,7 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
         "A full-stack QR-based restaurant menu and ordering platform that lets customers scan table QR codes, browse menus, place orders, and track progress while restaurant staff manage orders and menu items from an operations dashboard.",
       applicationCategory: "BusinessApplication",
       image: "https://www.kenandev.tech/projects/smart-digital-menu/cover.jpg",
-      ...(sameAs.length > 0 ? { sameAs } : {}),
+      ...(project.github ? { codeRepository: project.github } : {}),
       author: {
         "@id": "https://www.kenandev.tech/#person",
       },

@@ -87,6 +87,10 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   };
 }
 
+function serializeJsonLd(data: Record<string, unknown>) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -111,13 +115,72 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
   }
 
   if (project.slug === "smart-digital-menu") {
+    const projectUrl = "https://www.kenandev.tech/projects/smart-digital-menu";
+    const sameAs = [project.live, project.github].filter((value): value is string => Boolean(value));
+
+    const softwareApplicationData = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": `${projectUrl}#software`,
+      name: project.title,
+      url: projectUrl,
+      description:
+        "A full-stack QR-based restaurant menu and ordering platform that lets customers scan table QR codes, browse menus, place orders, and track progress while restaurant staff manage orders and menu items from an operations dashboard.",
+      applicationCategory: "BusinessApplication",
+      image: "https://www.kenandev.tech/projects/smart-digital-menu/cover.jpg",
+      ...(sameAs.length > 0 ? { sameAs } : {}),
+      author: {
+        "@id": "https://www.kenandev.tech/#person",
+      },
+    };
+
+    const breadcrumbData = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${projectUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.kenandev.tech/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Projects",
+          item: "https://www.kenandev.tech/projects",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: project.title,
+          item: projectUrl,
+        },
+      ],
+    };
+
     return (
-      <SmartDigitalMenuCaseStudy
-        project={project}
-        previous={previous}
-        next={next}
-        relatedProjects={relatedProjects}
-      />
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(softwareApplicationData),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(breadcrumbData),
+          }}
+        />
+        <SmartDigitalMenuCaseStudy
+          project={project}
+          previous={previous}
+          next={next}
+          relatedProjects={relatedProjects}
+        />
+      </>
     );
   }
 

@@ -116,9 +116,7 @@ export default function AboutPage() {
                     <span className="text-sm font-semibold text-[#FFFFFF] leading-snug">
                       {item.name}
                     </span>
-                    <span className="text-xs text-[#A3A3A3] truncate">
-                      {item.handle}
-                    </span>
+
                   </span>
                 </span>
                 <span

@@ -2,6 +2,8 @@ import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 
 const email = "kenanworku981@gmail.com";
+const githubUrl = "https://github.com/Teshome-Worku";
+const linkedinUrl = "https://www.linkedin.com/in/kenan-worku-017834392";
 
 const GitHubIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -41,14 +43,14 @@ export default function Footer() {
         </Link>
 
         {/* Tagline */}
-        <p className="text-[#A3A3A3] text-sm max-w-md mb-6 leading-relaxed">
+        <p className="text-[#D4D4D4] text-sm max-w-md mb-6 leading-relaxed">
           Full-Stack Developer building modern, scalable, and beautifully designed web applications.
         </p>
 
         {/* Social Links */}
         <div className="flex items-center gap-4 mb-10">
           <Link
-            href="https://github.com/Teshome-Worku"
+            href={githubUrl}
             target="_blank"
             rel="noreferrer"
             className="p-3 rounded-full bg-[#171717] border border-[#262626] text-[#A3A3A3] hover:text-[#FFFFFF] hover:border-[#BB4D00] hover:shadow-[0_0_16px_rgba(187,77,0,0.25)] transition-all duration-200 hover:-translate-y-0.5"
@@ -57,7 +59,7 @@ export default function Footer() {
             <GitHubIcon />
           </Link>
           <Link
-            href="https://www.linkedin.com/in/kenan-worku-017834392"
+            href={linkedinUrl}
             target="_blank"
             rel="noreferrer"
             className="p-3 rounded-full bg-[#171717] border border-[#262626] text-[#A3A3A3] hover:text-[#FFFFFF] hover:border-[#BB4D00] hover:shadow-[0_0_16px_rgba(187,77,0,0.25)] transition-all duration-200 hover:-translate-y-0.5"
@@ -78,8 +80,8 @@ export default function Footer() {
         <div className="w-full max-w-sm h-px bg-[#262626] mb-6" />
 
         {/* Copyright */}
-        <p className="text-[#737373] text-xs font-medium tracking-wide">
-          © {new Date().getFullYear()} Kenan Worku. All rights reserved.
+        <p className="text-[#A3A3A3] text-xs font-medium tracking-wide">
+          &copy; {new Date().getFullYear()} Kenan Worku. All rights reserved.
         </p>
       </div>
     </footer>

@@ -23,6 +23,27 @@ export const metadata: Metadata = {
   },
 };
 
+const profilePageData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://www.kenandev.tech/about#profilepage",
+  url: "https://www.kenandev.tech/about",
+  name: "About Kenan Worku | Full-Stack Developer",
+  mainEntity: {
+    "@id": "https://www.kenandev.tech/#person",
+  },
+};
+
 export default function AboutPage() {
-  return <About />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profilePageData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <About />
+    </>
+  );
 }

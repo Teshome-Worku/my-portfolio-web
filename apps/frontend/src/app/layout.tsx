@@ -44,6 +44,34 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.kenandev.tech/#person",
+      name: "Kenan Worku",
+      url: "https://www.kenandev.tech/",
+      jobTitle: "Full-Stack Developer",
+      description:
+        "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions.",
+      sameAs: [
+        "https://github.com/Teshome-Worku",
+        "https://www.linkedin.com/in/kenan-worku-017834392",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.kenandev.tech/#website",
+      url: "https://www.kenandev.tech/",
+      name: "Kenan Worku | Full-Stack Developer",
+      description:
+        "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions using modern web technologies.",
+      publisher: { "@id": "https://www.kenandev.tech/#person" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -57,6 +85,12 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

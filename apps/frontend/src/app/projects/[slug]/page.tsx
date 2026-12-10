@@ -50,11 +50,17 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   if (slug === "votely") {
     return {
-      title: "Votely — Online Awards & Voting Platform | Kenan.Dev",
-      description: "A secure, multi-tenant awards platform enabling event creation, phone-verified public voting via AfroMessage OTP, and certified results.",
+      title: "Votely | Online Awards & Voting Platform by Kenan Worku",
+      description:
+        "Explore Votely, an online awards and voting platform built by Kenan Worku. Organizers can manage events, categories, and nominees, while voters verify their phone numbers through OTP, cast votes, and view published results.",
+      alternates: {
+        canonical: "https://www.kenandev.tech/projects/votely",
+      },
       openGraph: {
-        title: "Votely — Online Awards & Voting Platform",
-        description: "A secure, multi-tenant awards platform enabling event creation, phone-verified public voting via AfroMessage OTP, and certified results.",
+        title: "Votely | Online Awards & Voting Platform by Kenan Worku",
+        description:
+          "Explore Votely, an online awards and voting platform built by Kenan Worku. Organizers can manage events, categories, and nominees, while voters verify their phone numbers through OTP, cast votes, and view published results.",
+        url: "https://www.kenandev.tech/projects/votely",
         type: "article",
         images: [
           {
@@ -67,8 +73,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       },
       twitter: {
         card: "summary_large_image",
-        title: "Votely — Online Awards & Voting Platform | Kenan.Dev",
-        description: "A secure, multi-tenant awards platform enabling event creation, phone-verified public voting via AfroMessage OTP, and certified results.",
+        title: "Votely | Online Awards & Voting Platform by Kenan Worku",
+        description:
+          "Explore Votely, an online awards and voting platform built by Kenan Worku. Organizers can manage events, categories, and nominees, while voters verify their phone numbers through OTP, cast votes, and view published results.",
         images: ["/projects/votely/cover.jpg"],
       },
     };

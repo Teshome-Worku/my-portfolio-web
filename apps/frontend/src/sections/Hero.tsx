@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import avatarImage from "@/assets/avatar.jpg";
+import avatarImage from "@/assets/kenan_worku.jpg";
 import smartMenuCover from "@/assets/smart-digital-menu-cover.jpg";
 import votelyCover from "@/assets/votely-cover.jpg";
 import ProcessJourney from "@/components/ProcessJourney";

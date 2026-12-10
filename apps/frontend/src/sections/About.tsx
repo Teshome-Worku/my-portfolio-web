@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import portraitImage from "@/assets/portrait.jpg";
+import portraitImage from "@/assets/kenan_worku.jpg";
 import JourneyWave from "@/components/JourneyWave";
 import ProcessBento from "@/components/ProcessBento";
 import AnimatedSection, { AnimatedStaggerContainer, AnimatedStaggerItem } from "@/components/AnimatedSection";

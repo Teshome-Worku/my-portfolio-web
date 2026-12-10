@@ -52,6 +52,7 @@ const structuredData = {
       "@id": "https://www.kenandev.tech/#person",
       name: "Kenan Worku",
       url: "https://www.kenandev.tech/",
+      image: "https://www.kenandev.tech/images/kenan-worku.jpg",
       jobTitle: "Full-Stack Developer",
       description:
         "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions.",

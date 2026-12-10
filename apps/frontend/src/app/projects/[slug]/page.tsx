@@ -91,6 +91,59 @@ function serializeJsonLd(data: Record<string, unknown>) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+function createProjectBreadcrumb(name: string, projectUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${projectUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.kenandev.tech/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: "https://www.kenandev.tech/projects",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name,
+        item: projectUrl,
+      },
+    ],
+  };
+}
+
+function ProjectJsonLd({
+  softwareApplicationData,
+  breadcrumbData,
+}: {
+  softwareApplicationData: Record<string, unknown>;
+  breadcrumbData: Record<string, unknown>;
+}) {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(softwareApplicationData),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbData),
+        }}
+      />
+    </>
+  );
+}
+
 export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -104,13 +157,39 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
   const next = projects[(projectIndex + 1) % projects.length];
 
   if (project.slug === "votely") {
+    const projectUrl = "https://www.kenandev.tech/projects/votely";
+
+    const softwareApplicationData = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": `${projectUrl}#software`,
+      name: "Votely",
+      url: projectUrl,
+      description:
+        "An online awards and voting platform where organizers create and manage voting events, categories, and nominees while voters verify their phone numbers through OTP, cast votes, and view published results.",
+      applicationCategory: "BusinessApplication",
+      image: "https://www.kenandev.tech/projects/votely/cover.jpg",
+      ...(project.github ? { codeRepository: project.github } : {}),
+      author: {
+        "@id": "https://www.kenandev.tech/#person",
+      },
+    };
+
+    const breadcrumbData = createProjectBreadcrumb("Votely", projectUrl);
+
     return (
-      <VotelyCaseStudy
-        project={project}
-        previous={previous}
-        next={next}
-        relatedProjects={relatedProjects}
-      />
+      <>
+        <ProjectJsonLd
+          softwareApplicationData={softwareApplicationData}
+          breadcrumbData={breadcrumbData}
+        />
+        <VotelyCaseStudy
+          project={project}
+          previous={previous}
+          next={next}
+          relatedProjects={relatedProjects}
+        />
+      </>
     );
   }
 
@@ -133,45 +212,13 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
       },
     };
 
-    const breadcrumbData = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "@id": `${projectUrl}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://www.kenandev.tech/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Projects",
-          item: "https://www.kenandev.tech/projects",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: project.title,
-          item: projectUrl,
-        },
-      ],
-    };
+    const breadcrumbData = createProjectBreadcrumb(project.title, projectUrl);
 
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd(softwareApplicationData),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd(breadcrumbData),
-          }}
+        <ProjectJsonLd
+          softwareApplicationData={softwareApplicationData}
+          breadcrumbData={breadcrumbData}
         />
         <SmartDigitalMenuCaseStudy
           project={project}

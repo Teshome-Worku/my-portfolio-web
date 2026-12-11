@@ -5,7 +5,7 @@ import AnimatedIntro from "@/components/AnimatedIntro";
 export const metadata: Metadata = {
   title: "Kenan Worku | Full-Stack Developer & Web Developer Portfolio",
   description:
-    "Explore the portfolio of Kenan Worku, a Full-Stack Developer building modern websites, web applications, and custom digital solutions. Discover selected projects, technical skills, and development experience.",
+    "Discover Kenan Worku's Full-Stack Developer portfolio, with modern websites, web apps, selected projects, technical skills, and custom digital solutions.",
   alternates: {
     canonical: "https://www.kenandev.tech/",
   },

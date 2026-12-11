@@ -37,7 +37,6 @@ const profilePageData = {
 const socialLinks = [
   {
     name: "GitHub",
-    handle: "@Teshome-Worku",
     href: "https://github.com/Teshome-Worku",
     icon: (
       <svg
@@ -53,7 +52,6 @@ const socialLinks = [
   },
   {
     name: "LinkedIn",
-    handle: "Kenan Worku",
     href: "https://www.linkedin.com/in/kenan-worku-017834392/",
     icon: (
       <svg

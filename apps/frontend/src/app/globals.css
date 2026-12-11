@@ -3129,15 +3129,13 @@ h3 em {
   width: 100%;
   max-width: clamp(360px, 40vw, 490px);
   aspect-ratio: 3 / 4;
-  border-radius: 50%;
+  border-radius: 1.25rem;
   overflow: hidden;
   margin: 0 auto;
   padding: 0;
-  border: none;
-  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #101010;
   box-shadow: none;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, transparent 100%);
 }
 
 .about-portrait__frame::before {
@@ -3151,7 +3149,7 @@ h3 em {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: inherit;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: center 18%;

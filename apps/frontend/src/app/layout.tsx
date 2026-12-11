@@ -49,6 +49,8 @@ const structuredData = {
       url: "https://www.kenandev.tech/",
       image: "https://www.kenandev.tech/images/kenan-worku.jpg",
       jobTitle: "Full-Stack Developer",
+      email: "kenanworku981@gmail.com",
+      telephone: "+251 955 80 0626",
       description:
         "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions.",
       sameAs: [

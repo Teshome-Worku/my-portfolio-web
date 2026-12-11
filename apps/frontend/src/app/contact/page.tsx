@@ -23,6 +23,27 @@ export const metadata: Metadata = {
   },
 };
 
+const contactPageData = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://www.kenandev.tech/contact#contactpage",
+  url: "https://www.kenandev.tech/contact",
+  name: "Contact Kenan Worku | Hire a Full-Stack Developer",
+  mainEntity: {
+    "@id": "https://www.kenandev.tech/#person",
+  },
+};
+
 export default function ContactPage() {
-  return <Contact />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactPageData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Contact />
+    </>
+  );
 }

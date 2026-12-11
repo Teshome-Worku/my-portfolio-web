@@ -34,12 +34,7 @@ export const metadata: Metadata = {
       "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions using modern web technologies.",
   },
   icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
+    icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: "/apple-touch-icon.png",
   },
 };
@@ -66,7 +61,8 @@ const structuredData = {
       "@type": "WebSite",
       "@id": "https://www.kenandev.tech/#website",
       url: "https://www.kenandev.tech/",
-      name: "Kenan Worku | Full-Stack Developer",
+      name: "Kenan Worku",
+      alternateName: "Kenan.Dev",
       description:
         "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions using modern web technologies.",
       publisher: { "@id": "https://www.kenandev.tech/#person" },
@@ -81,11 +77,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <head>
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      </head>
       <body>
         <script
           type="application/ld+json"

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     title: "Kenan Worku | Full-Stack Developer & Web Developer Portfolio",
     description:
       "Explore the portfolio of Kenan Worku, a Full-Stack Developer building modern websites, web applications, and custom digital solutions. Discover selected projects, technical skills, and development experience.",
+    siteName: "Kenan Worku",
     url: "https://www.kenandev.tech/",
     type: "website",
   },

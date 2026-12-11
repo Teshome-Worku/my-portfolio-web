@@ -3140,7 +3140,7 @@ h3 em {
 
 @media (min-width: 1025px) {
   .about-portrait__frame {
-    max-width: clamp(320px, 28vw, 380px);
+    max-width: clamp(280px, 23vw, 310px);
   }
 }
 

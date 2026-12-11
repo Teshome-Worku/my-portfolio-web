@@ -58,7 +58,8 @@ const structuredData = {
         "Kenan Worku is a Full-Stack Developer building modern websites, web applications, and custom digital solutions.",
       sameAs: [
         "https://github.com/Teshome-Worku",
-        "https://www.linkedin.com/in/kenan-worku-017834392",
+        "https://www.linkedin.com/in/kenan-worku-017834392/",
+        "https://www.upwork.com/freelancers/~01998761aafa14f013",
       ],
     },
     {

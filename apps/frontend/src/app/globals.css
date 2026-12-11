@@ -3138,6 +3138,12 @@ h3 em {
   box-shadow: none;
 }
 
+@media (min-width: 1025px) {
+  .about-portrait__frame {
+    max-width: clamp(320px, 28vw, 380px);
+  }
+}
+
 .about-portrait__frame::before {
   display: none !important;
 }

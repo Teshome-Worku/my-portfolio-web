@@ -6,7 +6,7 @@ A modern, full-stack personal portfolio website built to showcase my work, skill
 
 ## 🚀 Live Demo
 
-* 🌍 Frontend (Vercel): https://kenandev.vercel.app/
+* 🌍 Frontend (Vercel): https://www.kenandev.tech/
 * 🔗 Backend API (Render):https://my-portfolio-web.onrender.com/
 * Admin login creds: 
     * [EMAIL_ADDRESS] / [PASSWORD]
@@ -160,7 +160,7 @@ npm run dev
 * Build Command: `npm install`
 * Start Command: `npm start`
 * Add the backend environment variables from the setup section in the Render dashboard.
-* Add `FRONTEND_URL=https://tesheport.vercel.app` in the Render dashboard. Use a comma-separated list if more than one frontend origin is required.
+* Add `FRONTEND_URL=https://www.kenandev.tech/` in the Render dashboard. Use a comma-separated list if more than one frontend origin is required.
 
 ### Frontend (Vercel)
 
@@ -212,8 +212,8 @@ cannot be reached.
 
 If you'd like to work with me or have any questions:
 
-* Email: teshomeworku96@gmail.com 
-* LinkedIn: https://www.linkedin.com/in/teshome-worku-017834392
+* Email: kenanworku981@gmail.com 
+* LinkedIn: https://www.linkedin.com/in/kenan-worku-017834392
 
 ---
 

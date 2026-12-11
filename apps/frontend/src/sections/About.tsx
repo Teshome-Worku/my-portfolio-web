@@ -80,7 +80,7 @@ export default function About() {
             <div className="about-portrait__frame">
               <Image
                 src={portraitImage}
-                alt="Kenan Worku - Full-Stack Developer"
+                alt="Kenan Worku, Full-Stack Developer"
                 priority
                 sizes="(max-width: 767px) 90vw, 500px"
                 className="about-portrait__img"

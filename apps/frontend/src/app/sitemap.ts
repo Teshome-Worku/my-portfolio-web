@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 
 const baseUrl = "https://www.kenandev.tech";
+const aboutImageUrl = `${baseUrl}/images/kenan-worku.jpg`;
 
 const staticRoutes = [
   { path: "/", priority: 1.0 },
@@ -27,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const addEntry = (
     path: string,
-    metadata: Pick<MetadataRoute.Sitemap[number], "changeFrequency" | "priority">,
+    metadata: Pick<MetadataRoute.Sitemap[number], "changeFrequency" | "priority" | "images">,
   ) => {
     const url = toAbsoluteUrl(path);
     if (!url || seenUrls.has(url)) return;
@@ -37,7 +38,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   for (const route of staticRoutes) {
-    addEntry(route.path, { changeFrequency: "weekly", priority: route.priority });
+    addEntry(route.path, {
+      changeFrequency: "weekly",
+      priority: route.priority,
+      ...(route.path === "/about" ? { images: [aboutImageUrl] } : {}),
+    });
   }
 
   for (const project of projects) {

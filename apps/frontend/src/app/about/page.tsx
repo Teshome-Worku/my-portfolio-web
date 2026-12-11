@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import About from "@/sections/About";
 
+const portraitImageUrl = "https://www.kenandev.tech/images/kenan-worku.jpg";
+
 export const metadata: Metadata = {
   title: "About Kenan Worku | Full-Stack Developer",
   description:
@@ -14,6 +16,12 @@ export const metadata: Metadata = {
       "Learn more about Kenan Worku, a Full-Stack Developer focused on building modern websites, scalable web applications, and practical digital solutions.",
     url: "https://www.kenandev.tech/about",
     type: "website",
+    images: [
+      {
+        url: portraitImageUrl,
+        alt: "Kenan Worku, Full-Stack Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -29,6 +37,13 @@ const profilePageData = {
   "@id": "https://www.kenandev.tech/about#profilepage",
   url: "https://www.kenandev.tech/about",
   name: "About Kenan Worku | Full-Stack Developer",
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    "@id": "https://www.kenandev.tech/about#primaryimage",
+    url: portraitImageUrl,
+    contentUrl: portraitImageUrl,
+    caption: "Kenan Worku, Full-Stack Developer",
+  },
   mainEntity: {
     "@id": "https://www.kenandev.tech/#person",
   },

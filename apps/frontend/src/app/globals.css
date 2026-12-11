@@ -3139,8 +3139,14 @@ h3 em {
 }
 
 @media (min-width: 1025px) {
+  .about-intro__grid {
+    position: relative;
+    top: 12px;
+    align-items: start;
+  }
+
   .about-portrait__frame {
-    max-width: clamp(280px, 23vw, 310px);
+    max-width: clamp(320px, 26vw, 360px);
   }
 }
 

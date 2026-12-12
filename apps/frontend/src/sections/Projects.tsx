@@ -32,9 +32,7 @@ export default function Projects() {
                   ) : (
                     <div className="project-card__placeholder"><span>{project.number}</span><strong>{project.category}</strong></div>
                   )}
-                  {!project.featured && (
-                    <span className="project-card__number">{project.number} / {project.category}</span>
-                  )}
+                  <span className="project-card__number">{project.number} / {project.category}</span>
                   <span className="project-card__arrow" aria-hidden>↗</span>
                 </div>
                 <div className="project-card__content">

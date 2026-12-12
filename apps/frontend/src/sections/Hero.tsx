@@ -158,11 +158,32 @@ export default function Hero() {
             <AnimatedSection as="article" variant="cardElevate" className="featured-project">
               <div className="featured-project__image">
                 <Image
+                  src="/projects/gadaa-global-tech/home_page.png"
+                  alt="Gadaa Global Technologies electronics storefront homepage with product search, category navigation, and featured devices"
+                  sizes="(max-width: 800px) 100vw, 56vw"
+                />
+                <span>01 / Electronics E-commerce Platform</span>
+              </div>
+              <div className="featured-project__content">
+                <p className="eyebrow">Electronics E-commerce Platform</p>
+                <h3>Gadaa Global Technologies</h3>
+                <p>
+                  A full-stack electronics commerce platform featuring product discovery, stock-verified ordering, guest checkout, and inventory management.
+                </p>
+                <Link href="/projects/gadaa-global-tech" className="text-link">
+                  View case study <span aria-hidden="true">â†’</span>
+                </Link>
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection as="article" variant="cardElevate" className="featured-project">
+              <div className="featured-project__image">
+                <Image
                   src={smartMenuCover}
                   alt="Smart Digital Menu table QR stand, customer ordering interface, and restaurant management dashboard"
                   sizes="(max-width: 800px) 100vw, 56vw"
                 />
-                <span>01 / Restaurant Management Platform</span>
+                <span>02 / Restaurant Management Platform</span>
               </div>
               <div className="featured-project__content">
                 <p className="eyebrow">Smart Digital Menu</p>
@@ -186,7 +207,7 @@ export default function Hero() {
                   alt="Votely Online Awards & Voting Platform organizer dashboard, public voting interface, and SMS OTP verification modal"
                   sizes="(max-width: 800px) 100vw, 56vw"
                 />
-                <span>02 / Online Awards & Voting Platform</span>
+                <span>03 / Online Awards & Voting Platform</span>
               </div>
               <div className="featured-project__content">
                 <p className="eyebrow">Votely</p>

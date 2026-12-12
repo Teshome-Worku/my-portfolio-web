@@ -29,7 +29,7 @@
 }
 
 .featuredCard :global(.project-card__content h2) {
-  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-size: 1.25rem;
   letter-spacing: -0.045em;
 }
 

@@ -99,7 +99,7 @@ export const projects: Project[] = [
     image: smartMenuCover,
     imageAlt: "Smart Digital Menu QR ordering stand, mobile ordering interface, and restaurant management dashboard",
     github: "https://github.com/Teshome-Worku/smart_digital_menu",
-    live: "https://smart-digital-menu.vercel.app/",
+    live: "https://menu.kenandev.tech/",
   },
   {
     slug: "votely",
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     image: votelyCover,
     imageAlt: "Votely Online Awards & Voting Platform organizer dashboard, public voting interface, and SMS OTP verification modal",
     github: "https://github.com/Teshome-Worku/Votely-Online-Awards-Voting-Platform",
-    live: "https://votely-online-awards-voting-platfor.vercel.app/",
+    live: "https://votely.kenandev.tech/",
   },
 ];
 

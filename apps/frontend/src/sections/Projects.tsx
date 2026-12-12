@@ -38,7 +38,7 @@ export default function Projects() {
                 <div className="project-card__content">
                   <h2>{project.title}</h2>
                   <p>{project.description}</p>
-                  {!project.featured && (
+                  {!project.featured && project.slug !== "smart-digital-menu" && project.slug !== "votely" && (
                     <div className="project-card__tech">
                       {project.technologies.map((technology) => <span key={technology.name}>{technology.name}</span>)}
                     </div>

@@ -1,9 +1,8 @@
 .featuredCard {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
   padding: clamp(1rem, 2.2vw, 1.75rem);
   border-color: rgba(103, 166, 255, 0.3);
   background:
@@ -39,25 +38,8 @@
   font-size: 0.98rem;
 }
 
-.featuredLabel {
-  position: absolute;
-  top: 0.85rem;
-  left: 0.85rem;
-  z-index: 2;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid rgba(146, 190, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(4, 17, 40, 0.88);
-  color: #b7d4ff;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 @media (max-width: 800px) {
   .featuredCard {
-    grid-template-columns: 1fr;
     gap: 1rem;
   }
 

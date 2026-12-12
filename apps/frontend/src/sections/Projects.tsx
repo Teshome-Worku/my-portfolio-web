@@ -32,14 +32,19 @@ export default function Projects() {
                   ) : (
                     <div className="project-card__placeholder"><span>{project.number}</span><strong>{project.category}</strong></div>
                   )}
-                  <span className="project-card__number">{project.number} / {project.category}</span>
-                  {project.featured && <span className={styles.featuredLabel}>Flagship · Independent project</span>}
+                  {!project.featured && (
+                    <span className="project-card__number">{project.number} / {project.category}</span>
+                  )}
                   <span className="project-card__arrow" aria-hidden>↗</span>
                 </div>
                 <div className="project-card__content">
                   <h2>{project.title}</h2>
                   <p>{project.description}</p>
-                  <div className="project-card__tech">{(project.featured ? project.technologies.slice(0, 5) : project.technologies).map((technology) => <span key={technology.name}>{technology.name}</span>)}</div>
+                  {!project.featured && (
+                    <div className="project-card__tech">
+                      {project.technologies.map((technology) => <span key={technology.name}>{technology.name}</span>)}
+                    </div>
+                  )}
                 </div>
               </Link>
             </AnimatedStaggerItem>

@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
         canonical: "https://www.kenandev.tech/projects/gadaa-global-tech",
       },
       openGraph: {
+        siteName: "Kenan Worku",
         title,
         description,
         url: "https://www.kenandev.tech/projects/gadaa-global-tech",
@@ -59,6 +60,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
         canonical: "https://www.kenandev.tech/projects/smart-digital-menu",
       },
       openGraph: {
+        siteName: "Kenan Worku",
         title: "Smart Digital Menu | Kenan Worku – Full-Stack Developer",
         description:
           "Explore Smart Digital Menu, a full-stack QR-based restaurant menu and ordering platform built by Kenan Worku using Next.js, PostgreSQL, Prisma, and Supabase.",
@@ -92,6 +94,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
         canonical: "https://www.kenandev.tech/projects/votely",
       },
       openGraph: {
+        siteName: "Kenan Worku",
         title: "Votely | Online Awards & Voting Platform by Kenan Worku",
         description:
           "Explore Votely, an online awards and voting platform built by Kenan Worku. Organizers can manage events, categories, and nominees, while voters verify their phone numbers through OTP, cast votes, and view published results.",

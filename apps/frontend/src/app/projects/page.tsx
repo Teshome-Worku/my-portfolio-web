@@ -10,17 +10,29 @@ export const metadata: Metadata = {
     canonical: "https://www.kenandev.tech/projects",
   },
   openGraph: {
+    siteName: "Kenan Worku",
     title: "Projects by Kenan Worku | Full-Stack Development Portfolio",
     description:
       "Explore projects built by Kenan Worku, including full-stack web applications, digital platforms, management systems, and custom software solutions.",
     url: "https://www.kenandev.tech/projects",
     type: "website",
+    images: [
+      {
+        url: "https://www.kenandev.tech/projects/gadaa-global-tech/home_page.png",
+        width: 1349,
+        height: 768,
+        alt: "Gadaa Global Technologies electronics storefront homepage",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Projects by Kenan Worku | Full-Stack Development Portfolio",
     description:
       "Explore projects built by Kenan Worku, including full-stack web applications, digital platforms, management systems, and custom software solutions.",
+    images: [
+      "https://www.kenandev.tech/projects/gadaa-global-tech/home_page.png",
+    ],
   },
 };
 

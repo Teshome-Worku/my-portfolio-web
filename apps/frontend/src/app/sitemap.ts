@@ -46,12 +46,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const project of projects) {
-    // The project detail route renders these two case studies explicitly.
+    // The project detail route renders each supported case study explicitly.
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug)) continue;
 
     addEntry(`/projects/${project.slug}`, {
       changeFrequency: "monthly",
-      priority: project.slug === "smart-digital-menu" ? 0.95 : 0.7,
+      priority:
+        project.slug === "gadaa-global-tech"
+          ? 0.98
+          : project.slug === "smart-digital-menu"
+            ? 0.95
+            : 0.7,
     });
   }
 

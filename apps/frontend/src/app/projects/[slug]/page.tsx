@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
+import GadaaGlobalTechCaseStudy from "@/components/GadaaGlobalTechCaseStudy";
 import SmartDigitalMenuCaseStudy from "@/components/SmartDigitalMenuCaseStudy";
 import VotelyCaseStudy from "@/components/VotelyCaseStudy";
 
@@ -14,6 +15,40 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project not found | Kenan Worku" };
+
+  if (slug === "gadaa-global-tech") {
+    const title = "Gadaa Global Technologies | Electronics E-commerce Platform by Kenan Worku";
+    const description =
+      "Independent full-stack e-commerce platform by Kenan Worku: electronics discovery, stock-verified orders, pay-later checkout, and staff inventory operations.";
+
+    return {
+      title,
+      description,
+      alternates: {
+        canonical: "https://www.kenandev.tech/projects/gadaa-global-tech",
+      },
+      openGraph: {
+        title,
+        description,
+        url: "https://www.kenandev.tech/projects/gadaa-global-tech",
+        type: "article",
+        images: [
+          {
+            url: "/projects/gadaa-global-tech/home_page.png",
+            width: 1349,
+            height: 768,
+            alt: "Gadaa Global Technologies electronics storefront homepage",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: ["/projects/gadaa-global-tech/home_page.png"],
+      },
+    };
+  }
 
   if (slug === "smart-digital-menu") {
     return {
@@ -187,6 +222,41 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
           previous={previous}
           next={next}
           relatedProjects={relatedProjects}
+        />
+      </>
+    );
+  }
+
+  if (project.slug === "gadaa-global-tech") {
+    const projectUrl = "https://www.kenandev.tech/projects/gadaa-global-tech";
+
+    const softwareApplicationData = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": `${projectUrl}#software`,
+      name: project.title,
+      url: projectUrl,
+      description:
+        "An independently developed electronics e-commerce platform with searchable products, stock-verified pay-later orders, and staff inventory operations.",
+      applicationCategory: "BusinessApplication",
+      image: "https://www.kenandev.tech/projects/gadaa-global-tech/home_page.png",
+      author: {
+        "@id": "https://www.kenandev.tech/#person",
+      },
+    };
+
+    const breadcrumbData = createProjectBreadcrumb(project.title, projectUrl);
+
+    return (
+      <>
+        <ProjectJsonLd
+          softwareApplicationData={softwareApplicationData}
+          breadcrumbData={breadcrumbData}
+        />
+        <GadaaGlobalTechCaseStudy
+          project={project}
+          previous={previous}
+          next={next}
         />
       </>
     );

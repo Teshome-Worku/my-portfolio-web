@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import AnimatedSection, { AnimatedStaggerContainer, AnimatedStaggerItem } from "@/components/AnimatedSection";
+import styles from "./Projects.module.css";
 
 export default function Projects() {
   return (
@@ -17,20 +18,28 @@ export default function Projects() {
         <AnimatedStaggerContainer className="projects-shell projects-grid">
           {projects.map((project) => (
             <AnimatedStaggerItem variant="staggerCard" key={project.slug}>
-              <Link href={`/projects/${project.slug}`} className="project-card">
+              <Link
+                href={`/projects/${project.slug}`}
+                className={`project-card${project.featured ? ` ${styles.featuredCard}` : ""}`}
+              >
                 <div className="project-card__visual">
                   {project.image ? (
-                    <Image src={project.image} alt={project.imageAlt} sizes="(max-width: 767px) 100vw, 50vw" />
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      sizes={project.featured ? "(max-width: 767px) 100vw, 58vw" : "(max-width: 767px) 100vw, 50vw"}
+                    />
                   ) : (
                     <div className="project-card__placeholder"><span>{project.number}</span><strong>{project.category}</strong></div>
                   )}
                   <span className="project-card__number">{project.number} / {project.category}</span>
+                  {project.featured && <span className={styles.featuredLabel}>Flagship · Independent project</span>}
                   <span className="project-card__arrow" aria-hidden>↗</span>
                 </div>
                 <div className="project-card__content">
                   <h2>{project.title}</h2>
                   <p>{project.description}</p>
-                  <div className="project-card__tech">{project.technologies.map((technology) => <span key={technology.name}>{technology.name}</span>)}</div>
+                  <div className="project-card__tech">{(project.featured ? project.technologies.slice(0, 5) : project.technologies).map((technology) => <span key={technology.name}>{technology.name}</span>)}</div>
                 </div>
               </Link>
             </AnimatedStaggerItem>

@@ -5,6 +5,7 @@ import votelyCover from "@/assets/votely-cover.jpg";
 export type Project = {
   slug: string;
   number: string;
+  featured?: boolean;
   title: string;
   category: string;
   description: string;
@@ -15,7 +16,7 @@ export type Project = {
   technologies: { name: string; role: string }[];
   contribution: string;
   lessons: string;
-  image: StaticImageData | null;
+  image: StaticImageData | string | null;
   imageAlt: string;
   github?: string;
   live?: string;
@@ -23,8 +24,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "smart-digital-menu",
+    slug: "gadaa-global-tech",
     number: "01",
+    featured: true,
+    title: "Gadaa Global Technologies",
+    category: "Electronics E-commerce Platform",
+    description:
+      "Independent electronics commerce with product discovery, stock-verified orders, pay-later checkout, and staff inventory tools.",
+    overview:
+      "An independent portfolio project inspired by electronics retail workflows, connecting product discovery, stock-aware ordering, and staff operations.",
+    problem:
+      "Electronics retailers need accessible product browsing, organized prices and stock, dependable order handling, and practical tools for store staff.",
+    solution:
+      "A database-backed storefront leads customers from catalog search to pay-later checkout, while protected staff tools manage orders, products, and inventory.",
+    features: [
+      "Product search, categories, filters, and sorting",
+      "Dynamic product details with current prices and stock",
+      "Guest cart and wishlist",
+      "Server-side price, quantity, and stock verification",
+      "Customer details with pickup or delivery selection",
+      "Pay-later ordering without online payment processing",
+      "Order status, inventory, staff invitations, and role-based access",
+      "Telegram order notifications to a configured chat",
+    ],
+    technologies: [
+      { name: "Next.js", role: "Storefront and server-side application" },
+      { name: "React", role: "Interactive customer and staff interfaces" },
+      { name: "TypeScript", role: "Typed application and data flows" },
+      { name: "Tailwind CSS", role: "Responsive interface styling" },
+      { name: "PostgreSQL", role: "Product, inventory, and order persistence" },
+      { name: "Supabase", role: "Managed PostgreSQL and staff authentication" },
+      { name: "Prisma ORM", role: "Database schema and queries" },
+      { name: "Telegram Bot API", role: "Order notifications to a configured chat" },
+      { name: "Vercel", role: "Application deployment" },
+    ],
+    contribution:
+      "Independently designed and built the storefront, server-side order flow, database model, staff operations, and Telegram notifications.",
+    lessons:
+      "Reliable commerce depends on checking prices and stock at order time, then keeping the staff workflow connected to the same source of truth.",
+    image: "/projects/gadaa-global-tech/home_page.png",
+    imageAlt:
+      "Gadaa Global Technologies electronics storefront homepage with product search, category navigation, and featured devices",
+    github: "https://github.com/Teshome-Worku/gadaa-global-tech-e-commerce",
+    live: "https://gadaa.kenandev.tech",
+  },
+  {
+    slug: "smart-digital-menu",
+    number: "02",
     title: "Smart Digital Menu",
     category: "Restaurant Management Platform",
     description: "A mobile-first restaurant ordering platform that lets customers scan a table QR code, browse the menu, place orders, and track progress while restaurant staff manage orders and menu items from a dashboard.",
@@ -57,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "votely",
-    number: "02",
+    number: "03",
     title: "Votely — Online Awards & Voting Platform",
     category: "Online Awards & Voting Platform",
     description: "A secure, multi-organizer awards platform that enables event creation, phone-verified public voting, live competition management, and certified results.",
